@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAPSULECRAFT // Planetary Atomic-Mesh HUD</title>
+  <style>
+    body { margin: 0; background: #04070d; color: #00f0ff; font-family: monospace; overflow: hidden; }
+    #hud { position: absolute; top: 15px; left: 15px; background: rgba(4, 12, 24, 0.85); padding: 15px; border: 1px solid #00f0ff; max-width: 360px; }
+    h1 { font-size: 14px; margin: 0 0 8px 0; color: #ffd700; }
+    p { font-size: 11px; margin: 4px 0; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <h1>CAPSULECRAFT // ATOMIC-MESH STANDARD</h1>
+    <p><strong>STANDARD:</strong> WGS 84 / EPSG:4326</p>
+    <p><strong>GROUND (+):</strong> 29.7604° N, -95.3698° W (Houston)</p>
+    <p><strong>ANTIPODE (+):</strong> -29.7604° S, 84.6302° E</p>
+    <p><strong>ZENITH ENU:</strong> 1-ft Stack -> 82,000 ft (Ozone)</p>
+    <p><strong>SHADOW TWIN (-):</strong> Cross-Invaginated Subzero Mesh</p>
+    <p id="status">Loading spatial telemetry...</p>
+  </div>
+  <script src="https://cloudflare.com"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 1.5, 6.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Positive Earth Core & Encapsulating Shells
+    const earthGeo = new THREE.SphereGeometry(1, 32, 32);
+    const earthMat = new THREE.MeshBasicMaterial({ color: 0x0088ff, wireframe: true });
+    const earth = new THREE.Mesh(earthGeo, earthMat);
+    earth.position.y = 1.2;
+    scene.add(earth);
+
+    // Ozone Protection Layer (+)
+    const ozoneGeo = new THREE.SphereGeometry(1.35, 24, 24);
+    const ozoneMat = new THREE.MeshBasicMaterial({ color: 0x00ffcc, wireframe: true, transparent: true, opacity: 0.25 });
+    const ozone = new THREE.Mesh(ozoneGeo, ozoneMat);
+    ozone.position.y = 1.2;
+    scene.add(ozone);
+
+    // 90-Degree Intersecting ENU Poles (+)
+    const poleMat = new THREE.MeshBasicMaterial({ color: 0xffd700 });
+    const zenithPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 3.2, 8), poleMat);
+    zenithPole.position.y = 1.2;
+    scene.add(zenithPole);
+
+    const horizPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 3.2, 8), poleMat);
+    horizPole.rotation.z = Math.PI / 2;
+    horizPole.position.y = 1.2;
+    scene.add(horizPole);
+
+    // Subzero Negative-Polarity Cross-Invaginated Shadow Twin (-)
+    const twinGeo = new THREE.SphereGeometry(1.35, 24, 24);
+    const twinMat = new THREE.MeshBasicMaterial({ color: 0x9d00ff, wireframe: true, transparent: true, opacity: 0.35 });
+    const shadowTwin = new THREE.Mesh(twinGeo, twinMat);
+    shadowTwin.position.y = -1.6;
+    scene.add(shadowTwin);
+
+    fetch('telemetry_payload.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('status').innerText = `ACTIVE NODES: ${data.rendered_nodes.length} | OZONE CEILING: ${data.total_1ft_increments} FT`;
+      });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      earth.rotation.y += 0.003;
+      ozone.rotation.y -= 0.002;
+      shadowTwin.rotation.y -= 0.003;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

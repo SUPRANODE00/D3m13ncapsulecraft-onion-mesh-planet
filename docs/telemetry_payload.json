@@ -1,0 +1,1785 @@
+{
+  "meta": {
+    "standard": "WGS84-EPSG4326-CAPSULECRAFT-V1",
+    "ground_anchor": {
+      "id": "NODE-HOUSTON-01",
+      "uri": "https://github.io",
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "alt_ft": 0,
+      "polarity": "+"
+    },
+    "antipodal_anchor": {
+      "id": "NODE-ANTIPODE-01",
+      "uri": "https://github.io",
+      "lat": -29.7604,
+      "lon": 84.6302,
+      "alt_ft": 0,
+      "polarity": "+"
+    },
+    "shadow_twin_origin": {
+      "id": "-NODE-INVAGINATED-01",
+      "uri": "https://github.io",
+      "polarity": "-",
+      "state": "SUBZERO_EQUILIBRIUM_WITNESS"
+    },
+    "shells": [
+      {
+        "name": "Troposphere_Boundary",
+        "alt_ft": 36000,
+        "bot_governance": "BOT-GOV-ALPHA"
+      },
+      {
+        "name": "Ozone_Protection_Layer",
+        "alt_ft": 82000,
+        "bot_governance": "BOT-GOV-OMEGA"
+      }
+    ]
+  },
+  "total_1ft_increments": 82000,
+  "rendered_nodes": [
+    {
+      "id": "ENU-Z-0FT",
+      "uri": "https://github.io/zenith/0ft",
+      "r_norm": 1.0,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-0FT",
+      "uri": "https://github.io/horiz90/0ft",
+      "r_norm": 1.0,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-0FT",
+      "uri": "https://github.io/zenith/-0ft",
+      "r_norm": -1.0,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-1000FT",
+      "uri": "https://github.io/zenith/1000ft",
+      "r_norm": 1.000048,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-1000FT",
+      "uri": "https://github.io/horiz90/1000ft",
+      "r_norm": 1.000048,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-1000FT",
+      "uri": "https://github.io/zenith/-1000ft",
+      "r_norm": -1.000048,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-2000FT",
+      "uri": "https://github.io/zenith/2000ft",
+      "r_norm": 1.000096,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-2000FT",
+      "uri": "https://github.io/horiz90/2000ft",
+      "r_norm": 1.000096,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-2000FT",
+      "uri": "https://github.io/zenith/-2000ft",
+      "r_norm": -1.000096,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-3000FT",
+      "uri": "https://github.io/zenith/3000ft",
+      "r_norm": 1.000144,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-3000FT",
+      "uri": "https://github.io/horiz90/3000ft",
+      "r_norm": 1.000144,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-3000FT",
+      "uri": "https://github.io/zenith/-3000ft",
+      "r_norm": -1.000144,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-4000FT",
+      "uri": "https://github.io/zenith/4000ft",
+      "r_norm": 1.000191,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-4000FT",
+      "uri": "https://github.io/horiz90/4000ft",
+      "r_norm": 1.000191,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-4000FT",
+      "uri": "https://github.io/zenith/-4000ft",
+      "r_norm": -1.000191,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-5000FT",
+      "uri": "https://github.io/zenith/5000ft",
+      "r_norm": 1.000239,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-5000FT",
+      "uri": "https://github.io/horiz90/5000ft",
+      "r_norm": 1.000239,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-5000FT",
+      "uri": "https://github.io/zenith/-5000ft",
+      "r_norm": -1.000239,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-6000FT",
+      "uri": "https://github.io/zenith/6000ft",
+      "r_norm": 1.000287,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-6000FT",
+      "uri": "https://github.io/horiz90/6000ft",
+      "r_norm": 1.000287,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-6000FT",
+      "uri": "https://github.io/zenith/-6000ft",
+      "r_norm": -1.000287,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-7000FT",
+      "uri": "https://github.io/zenith/7000ft",
+      "r_norm": 1.000335,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-7000FT",
+      "uri": "https://github.io/horiz90/7000ft",
+      "r_norm": 1.000335,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-7000FT",
+      "uri": "https://github.io/zenith/-7000ft",
+      "r_norm": -1.000335,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-8000FT",
+      "uri": "https://github.io/zenith/8000ft",
+      "r_norm": 1.000383,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-8000FT",
+      "uri": "https://github.io/horiz90/8000ft",
+      "r_norm": 1.000383,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-8000FT",
+      "uri": "https://github.io/zenith/-8000ft",
+      "r_norm": -1.000383,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-9000FT",
+      "uri": "https://github.io/zenith/9000ft",
+      "r_norm": 1.000431,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-9000FT",
+      "uri": "https://github.io/horiz90/9000ft",
+      "r_norm": 1.000431,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-9000FT",
+      "uri": "https://github.io/zenith/-9000ft",
+      "r_norm": -1.000431,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-10000FT",
+      "uri": "https://github.io/zenith/10000ft",
+      "r_norm": 1.000478,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-10000FT",
+      "uri": "https://github.io/horiz90/10000ft",
+      "r_norm": 1.000478,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-10000FT",
+      "uri": "https://github.io/zenith/-10000ft",
+      "r_norm": -1.000478,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-11000FT",
+      "uri": "https://github.io/zenith/11000ft",
+      "r_norm": 1.000526,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-11000FT",
+      "uri": "https://github.io/horiz90/11000ft",
+      "r_norm": 1.000526,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-11000FT",
+      "uri": "https://github.io/zenith/-11000ft",
+      "r_norm": -1.000526,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-12000FT",
+      "uri": "https://github.io/zenith/12000ft",
+      "r_norm": 1.000574,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-12000FT",
+      "uri": "https://github.io/horiz90/12000ft",
+      "r_norm": 1.000574,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-12000FT",
+      "uri": "https://github.io/zenith/-12000ft",
+      "r_norm": -1.000574,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-13000FT",
+      "uri": "https://github.io/zenith/13000ft",
+      "r_norm": 1.000622,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-13000FT",
+      "uri": "https://github.io/horiz90/13000ft",
+      "r_norm": 1.000622,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-13000FT",
+      "uri": "https://github.io/zenith/-13000ft",
+      "r_norm": -1.000622,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-14000FT",
+      "uri": "https://github.io/zenith/14000ft",
+      "r_norm": 1.00067,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-14000FT",
+      "uri": "https://github.io/horiz90/14000ft",
+      "r_norm": 1.00067,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-14000FT",
+      "uri": "https://github.io/zenith/-14000ft",
+      "r_norm": -1.00067,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-15000FT",
+      "uri": "https://github.io/zenith/15000ft",
+      "r_norm": 1.000718,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-15000FT",
+      "uri": "https://github.io/horiz90/15000ft",
+      "r_norm": 1.000718,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-15000FT",
+      "uri": "https://github.io/zenith/-15000ft",
+      "r_norm": -1.000718,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-16000FT",
+      "uri": "https://github.io/zenith/16000ft",
+      "r_norm": 1.000765,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-16000FT",
+      "uri": "https://github.io/horiz90/16000ft",
+      "r_norm": 1.000765,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-16000FT",
+      "uri": "https://github.io/zenith/-16000ft",
+      "r_norm": -1.000765,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-17000FT",
+      "uri": "https://github.io/zenith/17000ft",
+      "r_norm": 1.000813,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-17000FT",
+      "uri": "https://github.io/horiz90/17000ft",
+      "r_norm": 1.000813,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-17000FT",
+      "uri": "https://github.io/zenith/-17000ft",
+      "r_norm": -1.000813,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-18000FT",
+      "uri": "https://github.io/zenith/18000ft",
+      "r_norm": 1.000861,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-18000FT",
+      "uri": "https://github.io/horiz90/18000ft",
+      "r_norm": 1.000861,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-18000FT",
+      "uri": "https://github.io/zenith/-18000ft",
+      "r_norm": -1.000861,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-19000FT",
+      "uri": "https://github.io/zenith/19000ft",
+      "r_norm": 1.000909,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-19000FT",
+      "uri": "https://github.io/horiz90/19000ft",
+      "r_norm": 1.000909,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-19000FT",
+      "uri": "https://github.io/zenith/-19000ft",
+      "r_norm": -1.000909,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-20000FT",
+      "uri": "https://github.io/zenith/20000ft",
+      "r_norm": 1.000957,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-20000FT",
+      "uri": "https://github.io/horiz90/20000ft",
+      "r_norm": 1.000957,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-20000FT",
+      "uri": "https://github.io/zenith/-20000ft",
+      "r_norm": -1.000957,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-21000FT",
+      "uri": "https://github.io/zenith/21000ft",
+      "r_norm": 1.001005,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-21000FT",
+      "uri": "https://github.io/horiz90/21000ft",
+      "r_norm": 1.001005,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-21000FT",
+      "uri": "https://github.io/zenith/-21000ft",
+      "r_norm": -1.001005,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-22000FT",
+      "uri": "https://github.io/zenith/22000ft",
+      "r_norm": 1.001053,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-22000FT",
+      "uri": "https://github.io/horiz90/22000ft",
+      "r_norm": 1.001053,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-22000FT",
+      "uri": "https://github.io/zenith/-22000ft",
+      "r_norm": -1.001053,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-23000FT",
+      "uri": "https://github.io/zenith/23000ft",
+      "r_norm": 1.0011,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-23000FT",
+      "uri": "https://github.io/horiz90/23000ft",
+      "r_norm": 1.0011,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-23000FT",
+      "uri": "https://github.io/zenith/-23000ft",
+      "r_norm": -1.0011,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-24000FT",
+      "uri": "https://github.io/zenith/24000ft",
+      "r_norm": 1.001148,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-24000FT",
+      "uri": "https://github.io/horiz90/24000ft",
+      "r_norm": 1.001148,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-24000FT",
+      "uri": "https://github.io/zenith/-24000ft",
+      "r_norm": -1.001148,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-25000FT",
+      "uri": "https://github.io/zenith/25000ft",
+      "r_norm": 1.001196,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-25000FT",
+      "uri": "https://github.io/horiz90/25000ft",
+      "r_norm": 1.001196,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-25000FT",
+      "uri": "https://github.io/zenith/-25000ft",
+      "r_norm": -1.001196,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-26000FT",
+      "uri": "https://github.io/zenith/26000ft",
+      "r_norm": 1.001244,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-26000FT",
+      "uri": "https://github.io/horiz90/26000ft",
+      "r_norm": 1.001244,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-26000FT",
+      "uri": "https://github.io/zenith/-26000ft",
+      "r_norm": -1.001244,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-27000FT",
+      "uri": "https://github.io/zenith/27000ft",
+      "r_norm": 1.001292,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-27000FT",
+      "uri": "https://github.io/horiz90/27000ft",
+      "r_norm": 1.001292,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-27000FT",
+      "uri": "https://github.io/zenith/-27000ft",
+      "r_norm": -1.001292,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-28000FT",
+      "uri": "https://github.io/zenith/28000ft",
+      "r_norm": 1.00134,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-28000FT",
+      "uri": "https://github.io/horiz90/28000ft",
+      "r_norm": 1.00134,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-28000FT",
+      "uri": "https://github.io/zenith/-28000ft",
+      "r_norm": -1.00134,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-29000FT",
+      "uri": "https://github.io/zenith/29000ft",
+      "r_norm": 1.001387,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-29000FT",
+      "uri": "https://github.io/horiz90/29000ft",
+      "r_norm": 1.001387,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-29000FT",
+      "uri": "https://github.io/zenith/-29000ft",
+      "r_norm": -1.001387,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-30000FT",
+      "uri": "https://github.io/zenith/30000ft",
+      "r_norm": 1.001435,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-30000FT",
+      "uri": "https://github.io/horiz90/30000ft",
+      "r_norm": 1.001435,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-30000FT",
+      "uri": "https://github.io/zenith/-30000ft",
+      "r_norm": -1.001435,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-31000FT",
+      "uri": "https://github.io/zenith/31000ft",
+      "r_norm": 1.001483,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-31000FT",
+      "uri": "https://github.io/horiz90/31000ft",
+      "r_norm": 1.001483,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-31000FT",
+      "uri": "https://github.io/zenith/-31000ft",
+      "r_norm": -1.001483,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-32000FT",
+      "uri": "https://github.io/zenith/32000ft",
+      "r_norm": 1.001531,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-32000FT",
+      "uri": "https://github.io/horiz90/32000ft",
+      "r_norm": 1.001531,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-32000FT",
+      "uri": "https://github.io/zenith/-32000ft",
+      "r_norm": -1.001531,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-33000FT",
+      "uri": "https://github.io/zenith/33000ft",
+      "r_norm": 1.001579,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-33000FT",
+      "uri": "https://github.io/horiz90/33000ft",
+      "r_norm": 1.001579,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-33000FT",
+      "uri": "https://github.io/zenith/-33000ft",
+      "r_norm": -1.001579,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-34000FT",
+      "uri": "https://github.io/zenith/34000ft",
+      "r_norm": 1.001627,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-34000FT",
+      "uri": "https://github.io/horiz90/34000ft",
+      "r_norm": 1.001627,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-34000FT",
+      "uri": "https://github.io/zenith/-34000ft",
+      "r_norm": -1.001627,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-35000FT",
+      "uri": "https://github.io/zenith/35000ft",
+      "r_norm": 1.001674,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-35000FT",
+      "uri": "https://github.io/horiz90/35000ft",
+      "r_norm": 1.001674,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-35000FT",
+      "uri": "https://github.io/zenith/-35000ft",
+      "r_norm": -1.001674,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-36000FT",
+      "uri": "https://github.io/zenith/36000ft",
+      "r_norm": 1.001722,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-36000FT",
+      "uri": "https://github.io/horiz90/36000ft",
+      "r_norm": 1.001722,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-36000FT",
+      "uri": "https://github.io/zenith/-36000ft",
+      "r_norm": -1.001722,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-37000FT",
+      "uri": "https://github.io/zenith/37000ft",
+      "r_norm": 1.00177,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-37000FT",
+      "uri": "https://github.io/horiz90/37000ft",
+      "r_norm": 1.00177,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-37000FT",
+      "uri": "https://github.io/zenith/-37000ft",
+      "r_norm": -1.00177,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-38000FT",
+      "uri": "https://github.io/zenith/38000ft",
+      "r_norm": 1.001818,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-38000FT",
+      "uri": "https://github.io/horiz90/38000ft",
+      "r_norm": 1.001818,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-38000FT",
+      "uri": "https://github.io/zenith/-38000ft",
+      "r_norm": -1.001818,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-39000FT",
+      "uri": "https://github.io/zenith/39000ft",
+      "r_norm": 1.001866,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-39000FT",
+      "uri": "https://github.io/horiz90/39000ft",
+      "r_norm": 1.001866,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-39000FT",
+      "uri": "https://github.io/zenith/-39000ft",
+      "r_norm": -1.001866,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-40000FT",
+      "uri": "https://github.io/zenith/40000ft",
+      "r_norm": 1.001914,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-40000FT",
+      "uri": "https://github.io/horiz90/40000ft",
+      "r_norm": 1.001914,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-40000FT",
+      "uri": "https://github.io/zenith/-40000ft",
+      "r_norm": -1.001914,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-41000FT",
+      "uri": "https://github.io/zenith/41000ft",
+      "r_norm": 1.001962,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-41000FT",
+      "uri": "https://github.io/horiz90/41000ft",
+      "r_norm": 1.001962,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-41000FT",
+      "uri": "https://github.io/zenith/-41000ft",
+      "r_norm": -1.001962,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-42000FT",
+      "uri": "https://github.io/zenith/42000ft",
+      "r_norm": 1.002009,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-42000FT",
+      "uri": "https://github.io/horiz90/42000ft",
+      "r_norm": 1.002009,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-42000FT",
+      "uri": "https://github.io/zenith/-42000ft",
+      "r_norm": -1.002009,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-43000FT",
+      "uri": "https://github.io/zenith/43000ft",
+      "r_norm": 1.002057,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-43000FT",
+      "uri": "https://github.io/horiz90/43000ft",
+      "r_norm": 1.002057,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-43000FT",
+      "uri": "https://github.io/zenith/-43000ft",
+      "r_norm": -1.002057,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-44000FT",
+      "uri": "https://github.io/zenith/44000ft",
+      "r_norm": 1.002105,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-44000FT",
+      "uri": "https://github.io/horiz90/44000ft",
+      "r_norm": 1.002105,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-44000FT",
+      "uri": "https://github.io/zenith/-44000ft",
+      "r_norm": -1.002105,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-45000FT",
+      "uri": "https://github.io/zenith/45000ft",
+      "r_norm": 1.002153,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-45000FT",
+      "uri": "https://github.io/horiz90/45000ft",
+      "r_norm": 1.002153,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-45000FT",
+      "uri": "https://github.io/zenith/-45000ft",
+      "r_norm": -1.002153,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-46000FT",
+      "uri": "https://github.io/zenith/46000ft",
+      "r_norm": 1.002201,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-46000FT",
+      "uri": "https://github.io/horiz90/46000ft",
+      "r_norm": 1.002201,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-46000FT",
+      "uri": "https://github.io/zenith/-46000ft",
+      "r_norm": -1.002201,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-47000FT",
+      "uri": "https://github.io/zenith/47000ft",
+      "r_norm": 1.002249,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-47000FT",
+      "uri": "https://github.io/horiz90/47000ft",
+      "r_norm": 1.002249,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-47000FT",
+      "uri": "https://github.io/zenith/-47000ft",
+      "r_norm": -1.002249,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-48000FT",
+      "uri": "https://github.io/zenith/48000ft",
+      "r_norm": 1.002296,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-48000FT",
+      "uri": "https://github.io/horiz90/48000ft",
+      "r_norm": 1.002296,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-48000FT",
+      "uri": "https://github.io/zenith/-48000ft",
+      "r_norm": -1.002296,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-49000FT",
+      "uri": "https://github.io/zenith/49000ft",
+      "r_norm": 1.002344,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-49000FT",
+      "uri": "https://github.io/horiz90/49000ft",
+      "r_norm": 1.002344,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-49000FT",
+      "uri": "https://github.io/zenith/-49000ft",
+      "r_norm": -1.002344,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-50000FT",
+      "uri": "https://github.io/zenith/50000ft",
+      "r_norm": 1.002392,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-50000FT",
+      "uri": "https://github.io/horiz90/50000ft",
+      "r_norm": 1.002392,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-50000FT",
+      "uri": "https://github.io/zenith/-50000ft",
+      "r_norm": -1.002392,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-51000FT",
+      "uri": "https://github.io/zenith/51000ft",
+      "r_norm": 1.00244,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-51000FT",
+      "uri": "https://github.io/horiz90/51000ft",
+      "r_norm": 1.00244,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-51000FT",
+      "uri": "https://github.io/zenith/-51000ft",
+      "r_norm": -1.00244,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-52000FT",
+      "uri": "https://github.io/zenith/52000ft",
+      "r_norm": 1.002488,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-52000FT",
+      "uri": "https://github.io/horiz90/52000ft",
+      "r_norm": 1.002488,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-52000FT",
+      "uri": "https://github.io/zenith/-52000ft",
+      "r_norm": -1.002488,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-53000FT",
+      "uri": "https://github.io/zenith/53000ft",
+      "r_norm": 1.002536,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-53000FT",
+      "uri": "https://github.io/horiz90/53000ft",
+      "r_norm": 1.002536,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-53000FT",
+      "uri": "https://github.io/zenith/-53000ft",
+      "r_norm": -1.002536,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-54000FT",
+      "uri": "https://github.io/zenith/54000ft",
+      "r_norm": 1.002583,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-54000FT",
+      "uri": "https://github.io/horiz90/54000ft",
+      "r_norm": 1.002583,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-54000FT",
+      "uri": "https://github.io/zenith/-54000ft",
+      "r_norm": -1.002583,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-55000FT",
+      "uri": "https://github.io/zenith/55000ft",
+      "r_norm": 1.002631,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-55000FT",
+      "uri": "https://github.io/horiz90/55000ft",
+      "r_norm": 1.002631,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-55000FT",
+      "uri": "https://github.io/zenith/-55000ft",
+      "r_norm": -1.002631,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-56000FT",
+      "uri": "https://github.io/zenith/56000ft",
+      "r_norm": 1.002679,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-56000FT",
+      "uri": "https://github.io/horiz90/56000ft",
+      "r_norm": 1.002679,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-56000FT",
+      "uri": "https://github.io/zenith/-56000ft",
+      "r_norm": -1.002679,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-57000FT",
+      "uri": "https://github.io/zenith/57000ft",
+      "r_norm": 1.002727,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-57000FT",
+      "uri": "https://github.io/horiz90/57000ft",
+      "r_norm": 1.002727,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-57000FT",
+      "uri": "https://github.io/zenith/-57000ft",
+      "r_norm": -1.002727,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-58000FT",
+      "uri": "https://github.io/zenith/58000ft",
+      "r_norm": 1.002775,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-58000FT",
+      "uri": "https://github.io/horiz90/58000ft",
+      "r_norm": 1.002775,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-58000FT",
+      "uri": "https://github.io/zenith/-58000ft",
+      "r_norm": -1.002775,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-59000FT",
+      "uri": "https://github.io/zenith/59000ft",
+      "r_norm": 1.002823,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-59000FT",
+      "uri": "https://github.io/horiz90/59000ft",
+      "r_norm": 1.002823,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-59000FT",
+      "uri": "https://github.io/zenith/-59000ft",
+      "r_norm": -1.002823,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-60000FT",
+      "uri": "https://github.io/zenith/60000ft",
+      "r_norm": 1.002871,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-60000FT",
+      "uri": "https://github.io/horiz90/60000ft",
+      "r_norm": 1.002871,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-60000FT",
+      "uri": "https://github.io/zenith/-60000ft",
+      "r_norm": -1.002871,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-61000FT",
+      "uri": "https://github.io/zenith/61000ft",
+      "r_norm": 1.002918,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-61000FT",
+      "uri": "https://github.io/horiz90/61000ft",
+      "r_norm": 1.002918,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-61000FT",
+      "uri": "https://github.io/zenith/-61000ft",
+      "r_norm": -1.002918,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-62000FT",
+      "uri": "https://github.io/zenith/62000ft",
+      "r_norm": 1.002966,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-62000FT",
+      "uri": "https://github.io/horiz90/62000ft",
+      "r_norm": 1.002966,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-62000FT",
+      "uri": "https://github.io/zenith/-62000ft",
+      "r_norm": -1.002966,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-63000FT",
+      "uri": "https://github.io/zenith/63000ft",
+      "r_norm": 1.003014,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-63000FT",
+      "uri": "https://github.io/horiz90/63000ft",
+      "r_norm": 1.003014,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-63000FT",
+      "uri": "https://github.io/zenith/-63000ft",
+      "r_norm": -1.003014,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-64000FT",
+      "uri": "https://github.io/zenith/64000ft",
+      "r_norm": 1.003062,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-64000FT",
+      "uri": "https://github.io/horiz90/64000ft",
+      "r_norm": 1.003062,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-64000FT",
+      "uri": "https://github.io/zenith/-64000ft",
+      "r_norm": -1.003062,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-65000FT",
+      "uri": "https://github.io/zenith/65000ft",
+      "r_norm": 1.00311,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-65000FT",
+      "uri": "https://github.io/horiz90/65000ft",
+      "r_norm": 1.00311,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-65000FT",
+      "uri": "https://github.io/zenith/-65000ft",
+      "r_norm": -1.00311,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-66000FT",
+      "uri": "https://github.io/zenith/66000ft",
+      "r_norm": 1.003158,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-66000FT",
+      "uri": "https://github.io/horiz90/66000ft",
+      "r_norm": 1.003158,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-66000FT",
+      "uri": "https://github.io/zenith/-66000ft",
+      "r_norm": -1.003158,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-67000FT",
+      "uri": "https://github.io/zenith/67000ft",
+      "r_norm": 1.003205,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-67000FT",
+      "uri": "https://github.io/horiz90/67000ft",
+      "r_norm": 1.003205,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-67000FT",
+      "uri": "https://github.io/zenith/-67000ft",
+      "r_norm": -1.003205,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-68000FT",
+      "uri": "https://github.io/zenith/68000ft",
+      "r_norm": 1.003253,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-68000FT",
+      "uri": "https://github.io/horiz90/68000ft",
+      "r_norm": 1.003253,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-68000FT",
+      "uri": "https://github.io/zenith/-68000ft",
+      "r_norm": -1.003253,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-69000FT",
+      "uri": "https://github.io/zenith/69000ft",
+      "r_norm": 1.003301,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-69000FT",
+      "uri": "https://github.io/horiz90/69000ft",
+      "r_norm": 1.003301,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-69000FT",
+      "uri": "https://github.io/zenith/-69000ft",
+      "r_norm": -1.003301,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-70000FT",
+      "uri": "https://github.io/zenith/70000ft",
+      "r_norm": 1.003349,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-70000FT",
+      "uri": "https://github.io/horiz90/70000ft",
+      "r_norm": 1.003349,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-70000FT",
+      "uri": "https://github.io/zenith/-70000ft",
+      "r_norm": -1.003349,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-71000FT",
+      "uri": "https://github.io/zenith/71000ft",
+      "r_norm": 1.003397,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-71000FT",
+      "uri": "https://github.io/horiz90/71000ft",
+      "r_norm": 1.003397,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-71000FT",
+      "uri": "https://github.io/zenith/-71000ft",
+      "r_norm": -1.003397,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-72000FT",
+      "uri": "https://github.io/zenith/72000ft",
+      "r_norm": 1.003445,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-72000FT",
+      "uri": "https://github.io/horiz90/72000ft",
+      "r_norm": 1.003445,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-72000FT",
+      "uri": "https://github.io/zenith/-72000ft",
+      "r_norm": -1.003445,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-73000FT",
+      "uri": "https://github.io/zenith/73000ft",
+      "r_norm": 1.003492,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-73000FT",
+      "uri": "https://github.io/horiz90/73000ft",
+      "r_norm": 1.003492,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-73000FT",
+      "uri": "https://github.io/zenith/-73000ft",
+      "r_norm": -1.003492,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-74000FT",
+      "uri": "https://github.io/zenith/74000ft",
+      "r_norm": 1.00354,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-74000FT",
+      "uri": "https://github.io/horiz90/74000ft",
+      "r_norm": 1.00354,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-74000FT",
+      "uri": "https://github.io/zenith/-74000ft",
+      "r_norm": -1.00354,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-75000FT",
+      "uri": "https://github.io/zenith/75000ft",
+      "r_norm": 1.003588,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-75000FT",
+      "uri": "https://github.io/horiz90/75000ft",
+      "r_norm": 1.003588,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-75000FT",
+      "uri": "https://github.io/zenith/-75000ft",
+      "r_norm": -1.003588,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-76000FT",
+      "uri": "https://github.io/zenith/76000ft",
+      "r_norm": 1.003636,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-76000FT",
+      "uri": "https://github.io/horiz90/76000ft",
+      "r_norm": 1.003636,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-76000FT",
+      "uri": "https://github.io/zenith/-76000ft",
+      "r_norm": -1.003636,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-77000FT",
+      "uri": "https://github.io/zenith/77000ft",
+      "r_norm": 1.003684,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-77000FT",
+      "uri": "https://github.io/horiz90/77000ft",
+      "r_norm": 1.003684,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-77000FT",
+      "uri": "https://github.io/zenith/-77000ft",
+      "r_norm": -1.003684,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-78000FT",
+      "uri": "https://github.io/zenith/78000ft",
+      "r_norm": 1.003732,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-78000FT",
+      "uri": "https://github.io/horiz90/78000ft",
+      "r_norm": 1.003732,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-78000FT",
+      "uri": "https://github.io/zenith/-78000ft",
+      "r_norm": -1.003732,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-79000FT",
+      "uri": "https://github.io/zenith/79000ft",
+      "r_norm": 1.00378,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-79000FT",
+      "uri": "https://github.io/horiz90/79000ft",
+      "r_norm": 1.00378,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-79000FT",
+      "uri": "https://github.io/zenith/-79000ft",
+      "r_norm": -1.00378,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-80000FT",
+      "uri": "https://github.io/zenith/80000ft",
+      "r_norm": 1.003827,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-80000FT",
+      "uri": "https://github.io/horiz90/80000ft",
+      "r_norm": 1.003827,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-80000FT",
+      "uri": "https://github.io/zenith/-80000ft",
+      "r_norm": -1.003827,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-81000FT",
+      "uri": "https://github.io/zenith/81000ft",
+      "r_norm": 1.003875,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-81000FT",
+      "uri": "https://github.io/horiz90/81000ft",
+      "r_norm": 1.003875,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-81000FT",
+      "uri": "https://github.io/zenith/-81000ft",
+      "r_norm": -1.003875,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    },
+    {
+      "id": "ENU-Z-82000FT",
+      "uri": "https://github.io/zenith/82000ft",
+      "r_norm": 1.003923,
+      "axis": "ZENITH_VERTICAL",
+      "polarity": "+"
+    },
+    {
+      "id": "ENU-H90-82000FT",
+      "uri": "https://github.io/horiz90/82000ft",
+      "r_norm": 1.003923,
+      "axis": "HORIZONTAL_90_DEG",
+      "polarity": "+"
+    },
+    {
+      "id": "-ENU-Z-82000FT",
+      "uri": "https://github.io/zenith/-82000ft",
+      "r_norm": -1.003923,
+      "axis": "INVAGINATED_SHADOW",
+      "polarity": "-"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "standard": "WGS84-EPSG4326-CAPSULECRAFT-V1",
+  "ground_anchor": {
+    "id": "NODE-HOUSTON-01",
+    "uri": "https://github.io",
+    "lat": 29.7604,
+    "lon": -95.3698,
+    "alt_ft": 0,
+    "polarity": "+"
+  },
+  "antipodal_anchor": {
+    "id": "NODE-ANTIPODE-01",
+    "uri": "https://github.io",
+    "lat": -29.7604,
+    "lon": 84.6302,
+    "alt_ft": 0,
+    "polarity": "+"
+  },
+  "shadow_twin_origin": {
+    "id": "-NODE-INVAGINATED-01",
+    "uri": "https://github.io",
+    "polarity": "-",
+    "state": "SUBZERO_EQUILIBRIUM_WITNESS"
+  },
+  "shells": [
+    {"name": "Troposphere_Boundary", "alt_ft": 36000, "bot_governance": "BOT-GOV-ALPHA"},
+    {"name": "Ozone_Protection_Layer", "alt_ft": 82000, "bot_governance": "BOT-GOV-OMEGA"}
+  ]
+}
