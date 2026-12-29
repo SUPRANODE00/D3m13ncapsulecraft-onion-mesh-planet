@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>D3M13N 𖤐 CAPSULECRAFT // Onion-Mesh Planet HUD</title>
+  <title>D3M13N 𖤐 CAPSULECRAFT // Onion-Mesh Player-Resource HUD</title>
   <style>
     body { margin: 0; background: #03050a; color: #00f0ff; font-family: monospace; overflow: hidden; }
     #nav { position: absolute; top: 0; left: 0; right: 0; height: 38px; background: rgba(2, 6, 14, 0.94); border-bottom: 1px solid #00f0ff; display: flex; align-items: center; padding: 0 14px; gap: 18px; z-index: 20; }
     #nav span.brand { color: #ffd700; font-weight: bold; letter-spacing: 1px; }
     #nav a { color: #00f0ff; text-decoration: none; font-size: 12px; padding: 4px 8px; border: 1px solid transparent; }
     #nav a.active, #nav a:hover { border-color: #00f0ff; background: rgba(0, 240, 255, 0.14); color: #ffffff; }
-    #hud { position: absolute; top: 50px; left: 12px; background: rgba(4, 10, 20, 0.88); padding: 14px; border: 1px solid #00f0ff; max-width: 350px; z-index: 10; }
+    #hud { position: absolute; top: 50px; left: 12px; background: rgba(4, 10, 20, 0.88); padding: 14px; border: 1px solid #00f0ff; max-width: 370px; z-index: 10; }
     h1 { font-size: 13px; margin: 0 0 8px 0; color: #ffd700; letter-spacing: 1px; }
     p { font-size: 11px; margin: 4px 0; line-height: 1.35; }
-    .mac { color: #ffaa00; }
+    .mac-list { margin-top: 8px; border-top: 1px solid rgba(0, 240, 255, 0.3); padding-top: 6px; max-height: 165px; overflow-y: auto; }
+    .mac-row { font-size: 10px; margin: 3px 0; color: #e0f7ff; }
+    .badge { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
     button { margin-top: 8px; background: #00f0ff; color: #03050a; border: none; padding: 6px 10px; font-family: monospace; font-weight: bold; cursor: pointer; width: 100%; }
     button:hover { background: #ffd700; }
   </style>
@@ -26,14 +28,11 @@
   </nav>
 
   <div id="hud">
-    <h1>ONION-MESH PLANET // PERSON-AS-NODE</h1>
-    <p><strong>NODE:</strong> <span id="node-id">EDGE-BCBW-84275778</span> (<span id="sig">/L𖤐R/</span>)</p>
-    <p><strong>WGS 84 (+):</strong> 29.7604° N, -95.3698° W (Houston)</p>
-    <p><strong>ANTIPODE (+):</strong> -29.7604° S, 84.6302° E</p>
-    <p><strong>LEFT HERMETIC:</strong> <span class="mac" id="mac-left">DC:71:DD:2C:F2:3D</span></p>
-    <p><strong>RIGHT PHYSICAL:</strong> <span class="mac" id="mac-right">07:32:00:0A:41:79</span></p>
-    <p><strong>CRANIAL OMNI:</strong> <span class="mac" id="mac-omni">E8:8F:16:6C:78:75</span></p>
-    <p><strong>CARRIER:</strong> <span id="track-meta">D_LOCRIAN @ 58 BPM (36.71 Hz)</span></p>
+    <h1>PLAYER-RESOURCE MESH // MAC BINDINGS</h1>
+    <p><strong>HOST:</strong> <span id="node-id">EDGE-BCBW-84275778</span> (<span id="sig">/L𖤐R/</span>)</p>
+    <p><strong>WGS 84 (+):</strong> 29.7604° N, -95.3698° W | <strong>ALT:</strong> 82k ft ENU</p>
+    <p><strong>BOUND 3D MODELS:</strong> <span id="res-count">0</span> MAC Sockets Active</p>
+    <div class="mac-list" id="mac-list"></div>
     <button id="audio-btn">▶ ENGAGE ACOUSTIC CARRIER</button>
   </div>
 
@@ -43,7 +42,7 @@
   <script>
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 1.2, 6.2);
+    camera.position.set(0, 1.3, 5.8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -56,55 +55,85 @@
     const root = new THREE.Group();
     scene.add(root);
 
-    const shellRadii = [0.75, 1.0, 1.25, 1.5];
+    // Concentric Onion-Mesh Shells (+)
+    const shellRadii = [0.65, 0.9, 1.15, 1.4];
     const shellColors = [0xffaa00, 0x0088ff, 0x00f0ff, 0x00ffcc];
     const shells = shellRadii.map((r, i) => {
       const mesh = new THREE.Mesh(
         new THREE.SphereGeometry(r, 28, 28),
-        new THREE.MeshBasicMaterial({ color: shellColors[i], wireframe: true, transparent: true, opacity: 0.35 })
+        new THREE.MeshBasicMaterial({ color: shellColors[i], wireframe: true, transparent: true, opacity: 0.3 })
       );
+      mesh.position.y = 0.9;
       root.add(mesh);
       return mesh;
     });
 
+    // Subzero Shadow Twin (-)
     const shadowTwin = new THREE.Mesh(
-      new THREE.SphereGeometry(1.5, 24, 24),
-      new THREE.MeshBasicMaterial({ color: 0x9d00ff, wireframe: true, transparent: true, opacity: 0.25 })
+      new THREE.SphereGeometry(1.1, 24, 24),
+      new THREE.MeshBasicMaterial({ color: 0x9d00ff, wireframe: true, transparent: true, opacity: 0.24 })
     );
-    shadowTwin.position.y = -1.65;
+    shadowTwin.position.y = -1.1;
     root.add(shadowTwin);
 
+    // 90-Degree Intersecting ENU Poles
     const axisMat = new THREE.MeshBasicMaterial({ color: 0xffd700 });
-    const vPole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 4.5, 8), axisMat);
-    const hPole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 3.6, 8), axisMat);
+    const vPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 4.4, 8), axisMat);
+    const hPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 3.4, 8), axisMat);
     hPole.rotation.z = Math.PI / 2;
+    hPole.position.y = 0.9;
     root.add(vPole, hPole);
 
-    function makeBeacon(hex, x, y, z) {
-      const m = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.09, 0),
-        new THREE.MeshBasicMaterial({ color: hex, wireframe: true })
-      );
-      m.position.set(x, y, z);
-      root.add(m);
-      return m;
-    }
-    const beaconLeft = makeBeacon(0x00f0ff, -1.75, 0.2, 0.2);
-    const beaconRight = makeBeacon(0xffaa00, 1.75, -0.2, 0.2);
-    const beaconOmni = makeBeacon(0xff00ff, 0.0, 1.85, 0.0);
+    // Dynamic 3D Player-Resource MAC Rig Nodes
+    const resourceNodes = [];
+    const macListEl = document.getElementById('mac-list');
 
-    fetch('person_node_payload.json')
+    fetch('player_resources.json?ts=' + Date.now())
       .then(r => r.json())
-      .then(data => {
-        document.getElementById('node-id').textContent = data.node_id;
-        document.getElementById('sig').textContent = data.signature;
-        document.getElementById('mac-left').textContent = data.peripherals.hermetic_left_watch;
-        document.getElementById('mac-right').textContent = data.peripherals.physical_right_ring;
-        document.getElementById('mac-omni').textContent = data.peripherals.cranial_audio_omni;
-        document.getElementById('track-meta').textContent =
-          data.acoustic_carrier.key + ' @ ' + data.acoustic_carrier.bpm + ' BPM (' + data.acoustic_carrier.sub_hz + ' Hz)';
-      }).catch(() => {});
+      .then(manifest => {
+        document.getElementById('node-id').textContent = manifest.host_node;
+        document.getElementById('sig').textContent = manifest.signature;
 
+        (manifest.resources || []).forEach((item) => {
+          const hexNum = parseInt(item.color_hex, 16) || 0x00f0ff;
+          const [ox, oy, oz] = item.rig_offset;
+          const pos = new THREE.Vector3(ox * 1.65, oy, oz * 1.65);
+
+          const nodeGroup = new THREE.Group();
+          nodeGroup.position.copy(pos);
+
+          const core = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.075, 0),
+            new THREE.MeshBasicMaterial({ color: hexNum, wireframe: true })
+          );
+          const halo = new THREE.Mesh(
+            new THREE.RingGeometry(0.095, 0.118, 24),
+            new THREE.MeshBasicMaterial({ color: hexNum, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+          );
+          nodeGroup.add(core, halo);
+
+          // Telemetry tether to core origin (0, 0.9, 0)
+          const tetherGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.9, 0), pos]);
+          const tether = new THREE.Line(
+            tetherGeo,
+            new THREE.LineBasicMaterial({ color: hexNum, transparent: true, opacity: 0.42 })
+          );
+
+          root.add(nodeGroup, tether);
+          resourceNodes.push({ group: nodeGroup, core, halo, phase: Math.random() * Math.PI * 2 });
+
+          const row = document.createElement('div');
+          row.className = 'mac-row';
+          const cssHex = '#' + hexNum.toString(16).padStart(6, '0');
+          row.innerHTML = '<span class="badge" style="background:' + cssHex + '"></span>' +
+            '<strong>' + item.ble_mac + '</strong> → ' + item.rig_socket;
+          macListEl.appendChild(row);
+        });
+
+        document.getElementById('res-count').textContent = resourceNodes.length;
+      });
+
+    // Web Audio Analyser for real-time sub-bass mesh pulsing
     const audioEl = document.getElementById('carrier-audio');
     const btn = document.getElementById('audio-btn');
     let analyser, dataArr;
@@ -134,21 +163,28 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    let t = 0;
     function animate() {
       requestAnimationFrame(animate);
+      t += 0.04;
       let bassBoost = 1.0;
       if (analyser && !audioEl.paused) {
         analyser.getByteFrequencyData(dataArr);
         bassBoost = 1.0 + (dataArr[1] / 255) * 0.35;
       }
+
       shells.forEach((s, idx) => {
         s.rotation.y += 0.002 * (idx % 2 === 0 ? 1 : -1);
         s.scale.setScalar(idx === 0 ? bassBoost : 1.0);
       });
       shadowTwin.rotation.y -= 0.003;
-      beaconLeft.rotation.y += 0.04;
-      beaconRight.rotation.y -= 0.04;
-      beaconOmni.scale.setScalar(bassBoost);
+
+      resourceNodes.forEach((n) => {
+        n.core.rotation.y = t + n.phase;
+        n.halo.rotation.x = Math.sin(t + n.phase) * 0.7;
+        n.group.scale.setScalar(bassBoost);
+      });
+
       controls.update();
       renderer.render(scene, camera);
     }
