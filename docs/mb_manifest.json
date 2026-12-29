@@ -1,0 +1,42 @@
+{
+  "title": "Decline in the Climb of the Absolute One",
+  "artist_signature": "/L𖤐R/",
+  "label": "D3M13N 𖤐 CAPSULECRAFT",
+  "audio_file": "/sdcard/Music/decline_in_the_climb.wav",
+  "musicbrainz_reference": {
+    "endpoint": "https://musicbrainz.org/ws/2/",
+    "reference_artist": "Sunn O)))",
+    "reference_mbid": "1d3da898-4fb4-4445-b704-cd7315e01789",
+    "reference_recordings": [
+      {
+        "mbid": "ba88d1b4-1a67-4cf8-b495-7b171f8047be",
+        "title": "Rive, Part 3"
+      },
+      {
+        "mbid": "827b8751-5083-4623-8a00-6ea00cb09af8",
+        "title": "Marmite"
+      },
+      {
+        "mbid": "17074796-faac-421a-9620-9e225c9f9b64",
+        "title": "Ptolomea"
+      },
+      {
+        "mbid": "8781350c-7f78-411c-b9b9-339ee76f25ee",
+        "title": "Tar"
+      },
+      {
+        "mbid": "1cb01909-d867-465b-a94f-cf643e488686",
+        "title": "Enlil"
+      }
+    ],
+    "reference_source": "musicbrainz-search-verified"
+  },
+  "synthesis_telemetry": {
+    "bpm": 58,
+    "key": "D_LOCRIAN",
+    "sub_hz": 36.71,
+    "drone_hz": 73.42,
+    "tritone_hz": 103.83,
+    "duration_sec": 24
+  }
+}
