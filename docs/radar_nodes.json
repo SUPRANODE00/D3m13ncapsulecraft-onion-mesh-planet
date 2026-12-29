@@ -57,5 +57,14 @@
       "hex_color": "0x00ff88",
       "binding": "ALT:82000FT"
     }
+    ,{
+      "id": "NODE-ID",
+      "label": "NODE LABEL",
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "alt_scale": 1.15,
+      "hex_color": "0x00ff88",
+      "binding": "BINDING:URI"
+    }
   ]
 }
