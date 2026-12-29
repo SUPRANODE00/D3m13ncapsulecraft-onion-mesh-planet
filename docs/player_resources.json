@@ -1,0 +1,96 @@
+{
+  "schema": "D3M13N-PLAYER-RESOURCE-MAC-V1",
+  "host_node": "EDGE-BCBW-84275778",
+  "owner": "SUPRANODE00",
+  "signature": "/L𖤐R/",
+  "resources": [
+    {
+      "node_id": "PHYS-WATCH-LEFT",
+      "role": "HERMETIC_LEFT_RECEPTOR",
+      "ble_mac": "DC:71:DD:2C:F2:3D",
+      "mac_type": "HARDWARE_PUBLIC",
+      "rig_socket": "LeftWrist_Socket",
+      "rig_offset": [-0.48, 1.05, 0.22],
+      "color_hex": "0x00f0ff",
+      "lat": 29.7604,
+      "lon": -95.3698
+    },
+    {
+      "node_id": "PHYS-RING-RIGHT",
+      "role": "PHYSICAL_RIGHT_RECEPTOR",
+      "ble_mac": "07:32:00:0A:41:79",
+      "mac_type": "HARDWARE_PUBLIC",
+      "rig_socket": "RightHand_Socket",
+      "rig_offset": [0.48, 0.92, 0.25],
+      "color_hex": "0xffaa00",
+      "lat": 29.7604,
+      "lon": -95.3698
+    },
+    {
+      "node_id": "PHYS-AUDIO-CRANIAL",
+      "role": "CRANIAL_OMNI_TRANSCEIVER",
+      "ble_mac": "E8:8F:16:6C:78:75",
+      "mac_type": "HARDWARE_PUBLIC",
+      "rig_socket": "HeadCrown_Socket",
+      "rig_offset": [0.0, 1.82, 0.0],
+      "color_hex": "0xff00ff",
+      "lat": 29.7604,
+      "lon": -95.3698
+    },
+    {
+      "node_id": "NODE-01-ALPHA",
+      "role": "SENSORY_OMNI_LENS",
+      "ble_mac": "D2:03:32:DC:D0:AD",
+      "mac_type": "LAA_VIRTUAL_MESH",
+      "rig_socket": "Visor_Front_Socket",
+      "rig_offset": [0.0, 1.68, 0.28],
+      "color_hex": "0x00ffcc",
+      "lat": 30.1204,
+      "lon": -95.7298
+    },
+    {
+      "node_id": "NODE-02-BETA",
+      "role": "MOTOR_KINETIC_CORE",
+      "ble_mac": "D2:52:F4:45:42:4E",
+      "mac_type": "LAA_VIRTUAL_MESH",
+      "rig_socket": "Chest_Core_Socket",
+      "rig_offset": [0.0, 1.28, 0.18],
+      "color_hex": "0xff5500",
+      "lat": 29.4004,
+      "lon": -95.0098
+    },
+    {
+      "node_id": "NODE-03-GAMMA",
+      "role": "MEMORY_ARCHIVE_ORB",
+      "ble_mac": "D2:64:1C:B9:C1:57",
+      "mac_type": "LAA_VIRTUAL_MESH",
+      "rig_socket": "LeftShoulder_Orbit",
+      "rig_offset": [-0.62, 1.52, -0.15],
+      "color_hex": "0x0088ff",
+      "lat": 30.4504,
+      "lon": -94.9198
+    },
+    {
+      "node_id": "NODE-04-DELTA",
+      "role": "SPATIAL_RADAR_BEACON",
+      "ble_mac": "D2:13:E1:6C:99:1B",
+      "mac_type": "LAA_VIRTUAL_MESH",
+      "rig_socket": "RightShoulder_Orbit",
+      "rig_offset": [0.62, 1.52, -0.15],
+      "color_hex": "0xffd700",
+      "lat": 29.0704,
+      "lon": -95.8198
+    },
+    {
+      "node_id": "NODE-05-SHADOW",
+      "role": "SUBZERO_ANTIPODE_ANCHOR",
+      "ble_mac": "D2:27:F2:6E:E0:22",
+      "mac_type": "LAA_VIRTUAL_MESH",
+      "rig_socket": "Nadir_Root_Socket",
+      "rig_offset": [0.0, -0.25, 0.0],
+      "color_hex": "0x9d00ff",
+      "lat": -29.7604,
+      "lon": 84.6302
+    }
+  ]
+}

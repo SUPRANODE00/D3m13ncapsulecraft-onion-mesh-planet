@@ -1,0 +1,17 @@
+ORGANISM Capsulecraft_PlayerResourceMesh {
+    ROOT_HOST : "EDGE-BCBW-84275778" (LAT: 29.7604, LON: -95.3698);
+    PHYSICAL_ANCHORS {
+        LEFT_HERMETIC_WATCH   : MAC("DC:71:DD:2C:F2:3D");
+        RIGHT_PHYSICAL_RING   : MAC("07:32:00:0A:41:79");
+        CRANIAL_OMNI_AUDIO    : MAC("E8:8F:16:6C:78:75");
+        BACKPLANE_WIFI        : MAC("bc:94:24:a2:41:ad");
+    }
+    VIRTUAL_RESOURCE_NODES (LAA_PREFIX: "D2:31") {
+        ALPHA_SENSORY_MESH    : MAC("D2:31:84:27:57:01") -> RIG_SOCKET("Visor_Front_Socket");
+        BETA_MOTOR_ACTUATOR   : MAC("D2:31:84:27:57:02") -> RIG_SOCKET("Chest_Core_Socket");
+        GAMMA_MEMORY_VAULT    : MAC("D2:31:84:27:57:03") -> RIG_SOCKET("LeftShoulder_Orbit");
+        DELTA_SPATIAL_RADAR   : MAC("D2:31:84:27:57:04") -> RIG_SOCKET("RightShoulder_Orbit");
+        SUBZERO_ANTIPODE_TWIN : MAC("D2:31:84:27:57:05") -> RIG_SOCKET("Nadir_Root_Socket");
+    }
+    EMIT -> JSON_RESOURCE_REGISTRY -> THREEJS_PLAYER_RIG;
+}
