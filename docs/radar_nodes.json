@@ -1,0 +1,61 @@
+{
+  "registry": "D3M13N-CAPSULECRAFT-RADAR-V1",
+  "owner": "SUPRANODE00",
+  "signature": "/L𖤐R/",
+  "nodes": [
+    {
+      "id": "EDGE-BCBW-84275778",
+      "label": "ORIGIN HOST [HOUSTON]",
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "alt_scale": 1.06,
+      "hex_color": "0xffd700",
+      "binding": "WIFI:bc:94:24:a2:41:ad"
+    },
+    {
+      "id": "ANTIPODE-SHADOW-01",
+      "label": "SUBZERO SHADOW TWIN (-)",
+      "lat": -29.7604,
+      "lon": 84.6302,
+      "alt_scale": 1.06,
+      "hex_color": "0x9d00ff",
+      "binding": "POLARITY:NEGATIVE"
+    },
+    {
+      "id": "BLE-LEFT-HERMETIC",
+      "label": "iTOUCH AIR 4 [LEFT]",
+      "lat": 31.5604,
+      "lon": -97.5698,
+      "alt_scale": 1.12,
+      "hex_color": "0x00f0ff",
+      "binding": "BLE:DC:71:DD:2C:F2:3D"
+    },
+    {
+      "id": "BLE-RIGHT-PHYSICAL",
+      "label": "R01L 4179 RING [RIGHT]",
+      "lat": 28.2604,
+      "lon": -92.9698,
+      "alt_scale": 1.12,
+      "hex_color": "0xffaa00",
+      "binding": "BLE:07:32:00:0A:41:79"
+    },
+    {
+      "id": "CRANIAL-OMNI-AUDIO",
+      "label": "CRUSHER WIRELESS [OMNI]",
+      "lat": 30.2604,
+      "lon": -94.8698,
+      "alt_scale": 1.18,
+      "hex_color": "0xff00ff",
+      "binding": "BLE:E8:8F:16:6C:78:75"
+    },
+    {
+      "id": "OZONE-ZENITH-82KFT",
+      "label": "STRATOSPHERIC ENU CAP",
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "alt_scale": 1.22,
+      "hex_color": "0x00ff88",
+      "binding": "ALT:82000FT"
+    }
+  ]
+}

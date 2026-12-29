@@ -10,11 +10,11 @@
     #nav span.brand { color: #ffd700; font-weight: bold; letter-spacing: 1px; }
     #nav a { color: #00f0ff; text-decoration: none; font-size: 12px; padding: 4px 8px; border: 1px solid transparent; }
     #nav a.active, #nav a:hover { border-color: #00f0ff; background: rgba(0, 240, 255, 0.14); color: #ffffff; }
-    #radar-hud { position: absolute; top: 50px; left: 12px; background: rgba(4, 10, 20, 0.88); padding: 14px; border: 1px solid #00ffcc; max-width: 360px; z-index: 10; }
+    #radar-hud { position: absolute; top: 50px; left: 12px; background: rgba(4, 10, 20, 0.88); padding: 14px; border: 1px solid #00ffcc; max-width: 370px; z-index: 10; }
     h1 { font-size: 13px; margin: 0 0 8px 0; color: #00ffcc; letter-spacing: 1px; }
     p { font-size: 11px; margin: 4px 0; line-height: 1.35; }
-    .led-list { margin-top: 8px; border-top: 1px solid rgba(0, 255, 204, 0.3); padding-top: 6px; max-height: 180px; overflow-y: auto; }
-    .led-item { font-size: 10px; margin: 3px 0; color: #e0f7ff; }
+    .led-list { margin-top: 8px; border-top: 1px solid rgba(0, 255, 204, 0.3); padding-top: 6px; max-height: 200px; overflow-y: auto; }
+    .led-item { font-size: 10px; margin: 4px 0; color: #e0f7ff; }
     .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
   </style>
 </head>
@@ -26,8 +26,8 @@
   </nav>
 
   <div id="radar-hud">
-    <h1>GLOBAL 3D RADAR // WGS 84 DATA MESH</h1>
-    <p><strong>MODE:</strong> Spherical Geodetic Sweep + Externalized LED Nodes</p>
+    <h1>GLOBAL 3D RADAR // EXTERNALIZED MESH</h1>
+    <p><strong>REGISTRY:</strong> <span id="reg-id">D3M13N-CAPSULECRAFT-RADAR-V1</span></p>
     <p><strong>SWEEP AZIMUTH:</strong> <span id="azimuth">0.0°</span></p>
     <p><strong>ACTIVE LED NODES:</strong> <span id="node-count">0</span></p>
     <div class="led-list" id="led-list"></div>
@@ -50,9 +50,8 @@
 
     const globeGroup = new THREE.Group();
     scene.add(globeGroup);
-    const GLOBE_R = 1.8;
 
-    // 1. Dark Core Sphere + Latitude/Longitude Radar Grid
+    const GLOBE_R = 1.8;
     const core = new THREE.Mesh(
       new THREE.SphereGeometry(GLOBE_R * 0.985, 36, 36),
       new THREE.MeshBasicMaterial({ color: 0x041224 })
@@ -67,20 +66,17 @@
     );
     globeGroup.add(core, latLonGrid, outerMesh);
 
-    // 2. Equatorial & Prime Meridian Radar Rings
     const ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
     const eqRing = new THREE.Mesh(new THREE.RingGeometry(GLOBE_R * 1.01, GLOBE_R * 1.03, 64), ringMat);
     eqRing.rotation.x = Math.PI / 2;
     const pmRing = new THREE.Mesh(new THREE.RingGeometry(GLOBE_R * 1.01, GLOBE_R * 1.03, 64), ringMat);
     globeGroup.add(eqRing, pmRing);
 
-    // 3. Rotating 3D Radar Sweep Meridian Beam
-    const sweepGeo = new THREE.RingGeometry(GLOBE_R * 1.005, GLOBE_R * 1.22, 48, 1, 0, Math.PI / 14);
+    const sweepGeo = new THREE.RingGeometry(GLOBE_R * 1.005, GLOBE_R * 1.24, 48, 1, 0, Math.PI / 14);
     const sweepMat = new THREE.MeshBasicMaterial({ color: 0x00ff88, side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
     const radarSweep = new THREE.Mesh(sweepGeo, sweepMat);
     globeGroup.add(radarSweep);
 
-    // Convert WGS84 Lat/Lon/Alt to 3D Cartesian coordinates on the radar globe
     function latLonToVec3(lat, lon, radius) {
       const phi = (90 - lat) * (Math.PI / 180);
       const theta = (lon + 180) * (Math.PI / 180);
@@ -94,56 +90,45 @@
     const ledMeshes = [];
     const ledListEl = document.getElementById('led-list');
 
-    function addLedResource(label, lat, lon, altScale, hexColor) {
-      const pos = latLonToVec3(lat, lon, GLOBE_R * altScale);
-      // Pulsating LED Core + Outer Halo
+    function addLedNode(node) {
+      const colorNum = parseInt(node.hex_color, 16) || 0x00ffcc;
+      const pos = latLonToVec3(node.lat, node.lon, GLOBE_R * (node.alt_scale || 1.08));
+
       const ledCore = new THREE.Mesh(
         new THREE.SphereGeometry(0.038, 12, 12),
-        new THREE.MeshBasicMaterial({ color: hexColor })
+        new THREE.MeshBasicMaterial({ color: colorNum })
       );
       const ledHalo = new THREE.Mesh(
-        new THREE.SphereGeometry(0.085, 12, 12),
-        new THREE.MeshBasicMaterial({ color: hexColor, wireframe: true, transparent: true, opacity: 0.65 })
+        new THREE.SphereGeometry(0.088, 12, 12),
+        new THREE.MeshBasicMaterial({ color: colorNum, wireframe: true, transparent: true, opacity: 0.65 })
       );
       ledCore.position.copy(pos);
       ledHalo.position.copy(pos);
 
-      // Vertical Zenith Stalk from surface to externalized mesh layer
-      const surfacePos = latLonToVec3(lat, lon, GLOBE_R);
+      const surfacePos = latLonToVec3(node.lat, node.lon, GLOBE_R);
       const lineGeo = new THREE.BufferGeometry().setFromPoints([surfacePos, pos]);
-      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: hexColor, transparent: true, opacity: 0.6 }));
+      const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: colorNum, transparent: true, opacity: 0.6 }));
+
       globeGroup.add(ledCore, ledHalo, line);
       ledMeshes.push({ core: ledCore, halo: ledHalo, phase: Math.random() * Math.PI * 2 });
 
       const row = document.createElement('div');
       row.className = 'led-item';
-      const hexStr = '#' + hexColor.toString(16).padStart(6, '0');
-      row.innerHTML = '<span class="dot" style="background:' + hexStr + '"></span>' +
-        label + ' (' + lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°)';
+      const cssColor = '#' + colorNum.toString(16).padStart(6, '0');
+      row.innerHTML = '<span class="dot" style="background:' + cssColor + '"></span>' +
+        '<strong>' + node.id + '</strong>: ' + node.label +
+        ' (' + node.lat.toFixed(2) + '°, ' + node.lon.toFixed(2) + '°)';
       ledListEl.appendChild(row);
     }
 
-    // Bind primary Person-as-Node + Antipode + Externalized Mesh Relay Points
-    fetch('person_node_payload.json')
+    fetch('radar_nodes.json?ts=' + Date.now())
       .then(r => r.json())
-      .then(data => {
-        const o = data.origin_wgs84;
-        const a = data.antipode_wgs84;
-        addLedResource(data.node_id + ' [ORIGIN HOST]', o.lat, o.lon, 1.06, 0xffd700);
-        addLedResource('ANTIPODE-SHADOW-01 [SUBZERO]', a.lat, a.lon, 1.06, 0x9d00ff);
-        addLedResource('BLE-LEFT [' + data.peripherals.hermetic_left_watch + ']', o.lat + 1.8, o.lon - 2.2, 1.12, 0x00f0ff);
-        addLedResource('BLE-RIGHT [' + data.peripherals.physical_right_ring + ']', o.lat - 1.5, o.lon + 2.4, 1.12, 0xffaa00);
-        addLedResource('CRANIAL-OMNI [' + data.peripherals.cranial_audio_omni + ']', o.lat + 0.5, o.lon + 0.5, 1.18, 0xff00ff);
-        addLedResource('OZONE-ZENITH-82KFT', o.lat, o.lon, 1.18, 0x00ff88);
-        document.getElementById('node-count').textContent = ledMeshes.length;
-      })
-      .catch(() => {
-        addLedResource('EDGE-BCBW-84275778 [HOUSTON]', 29.7604, -95.3698, 1.06, 0xffd700);
-        addLedResource('ANTIPODE-SHADOW-01', -29.7604, 84.6302, 1.06, 0x9d00ff);
+      .then(reg => {
+        document.getElementById('reg-id').textContent = reg.registry;
+        (reg.nodes || []).forEach(addLedNode);
         document.getElementById('node-count').textContent = ledMeshes.length;
       });
 
-    // Orient camera toward Houston / North America on load
     globeGroup.rotation.y = -0.35;
 
     window.addEventListener('resize', () => {
@@ -159,11 +144,13 @@
       radarSweep.rotation.y += 0.025;
       const deg = ((radarSweep.rotation.y * 180 / Math.PI) % 360).toFixed(1);
       document.getElementById('azimuth').textContent = deg + '°';
+
       ledMeshes.forEach(item => {
         const pulse = 1.0 + 0.45 * Math.sin(t * 1.8 + item.phase);
         item.halo.scale.setScalar(pulse);
         item.core.scale.setScalar(0.85 + 0.25 * Math.sin(t * 2.5 + item.phase));
       });
+
       controls.update();
       renderer.render(scene, camera);
     }
