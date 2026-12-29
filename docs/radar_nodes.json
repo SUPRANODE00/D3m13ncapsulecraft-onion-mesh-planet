@@ -57,50 +57,5 @@
       "hex_color": "0x00ff88",
       "binding": "ALT:82000FT"
     }
-    ,{
-      "id": "NODE-ID",
-      "label": "NODE LABEL",
-      "lat": 29.7604,
-      "lon": -95.3698,
-      "alt_scale": 1.15,
-      "hex_color": "0x00ff88",
-      "binding": "BINDING:URI"
-    }
-    ,{
-      "id": "NODE-01-ALPHA",
-      "label": "SENSORY OMNI LENS",
-      "lat": 30.1204,
-      "lon": -95.7298,
-      "alt_scale": 1.14,
-      "hex_color": "0x00ffcc",
-      "binding": "BLE:D2:03:32:DC:D0:AD"
-    }
-    ,{
-      "id": "NODE-02-BETA",
-      "label": "MOTOR KINETIC CORE",
-      "lat": 29.4004,
-      "lon": -95.0098,
-      "alt_scale": 1.14,
-      "hex_color": "0xff5500",
-      "binding": "BLE:D2:52:F4:45:42:4E"
-    }
-    ,{
-      "id": "NODE-03-GAMMA",
-      "label": "MEMORY ARCHIVE ORB",
-      "lat": 30.4504,
-      "lon": -94.9198,
-      "alt_scale": 1.16,
-      "hex_color": "0x0088ff",
-      "binding": "BLE:D2:64:1C:B9:C1:57"
-    }
-    ,{
-      "id": "NODE-04-DELTA",
-      "label": "SPATIAL RADAR BEACON",
-      "lat": 29.0704,
-      "lon": -95.8198,
-      "alt_scale": 1.16,
-      "hex_color": "0xffd700",
-      "binding": "BLE:D2:13:E1:6C:99:1B"
-    }
   ]
 }
