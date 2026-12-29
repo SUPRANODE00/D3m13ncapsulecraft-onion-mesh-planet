@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>D3M13N 𖤐 CAPSULECRAFT // Global 3D Radar Mesh</title>
   <style>
-    body { margin: 0; background: #020408; color: #00f0ff; font-family: monospace; overflow: hidden; }
+    body { margin: 0; background: #020408; color: #00f0ff; font-family: monospace; overflow: hidden; touch-action: none; }
     #nav { position: absolute; top: 0; left: 0; right: 0; height: 38px; background: rgba(2, 6, 14, 0.94); border-bottom: 1px solid #00f0ff; display: flex; align-items: center; padding: 0 14px; gap: 18px; z-index: 20; }
     #nav span.brand { color: #ffd700; font-weight: bold; letter-spacing: 1px; }
     #nav a { color: #00f0ff; text-decoration: none; font-size: 12px; padding: 4px 8px; border: 1px solid transparent; }
@@ -14,8 +14,17 @@
     h1 { font-size: 13px; margin: 0 0 8px 0; color: #00ffcc; letter-spacing: 1px; }
     p { font-size: 11px; margin: 4px 0; line-height: 1.35; }
     .led-list { margin-top: 8px; border-top: 1px solid rgba(0, 255, 204, 0.3); padding-top: 6px; max-height: 200px; overflow-y: auto; }
-    .led-item { font-size: 10px; margin: 4px 0; color: #e0f7ff; }
+    .led-item { font-size: 10px; margin: 4px 0; color: #e0f7ff; cursor: pointer; }
+    .led-item:hover { color: #ffd700; }
     .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+    #node-popup { display: none; position: fixed; right: 12px; bottom: 16px; width: min(340px, calc(100vw - 24px)); background: rgba(4, 12, 24, 0.96); border: 1px solid #ffd700; box-shadow: 0 0 18px rgba(0, 240, 255, 0.2); padding: 14px; z-index: 30; }
+    #node-popup.open { display: block; }
+    #popup-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid rgba(255, 215, 0, 0.35); padding-bottom: 6px; }
+    #popup-title { color: #ffd700; font-size: 12px; font-weight: bold; }
+    #popup-close { background: transparent; color: #00f0ff; border: 1px solid #00f0ff; font-family: monospace; font-size: 12px; cursor: pointer; padding: 1px 7px; }
+    #popup-close:hover { background: #ffd700; color: #020408; border-color: #ffd700; }
+    .popup-row { font-size: 11px; margin: 5px 0; color: #e6fbff; word-break: break-word; }
+    .popup-key { color: #00ffcc; }
   </style>
 </head>
 <body>
@@ -30,7 +39,19 @@
     <p><strong>REGISTRY:</strong> <span id="reg-id">D3M13N-CAPSULECRAFT-RADAR-V1</span></p>
     <p><strong>SWEEP AZIMUTH:</strong> <span id="azimuth">0.0°</span></p>
     <p><strong>ACTIVE LED NODES:</strong> <span id="node-count">0</span></p>
+    <p><strong>INSPECT:</strong> Tap/click any LED node or row</p>
     <div class="led-list" id="led-list"></div>
+  </div>
+
+  <div id="node-popup" role="dialog" aria-live="polite">
+    <div id="popup-head">
+      <span id="popup-title">NODE TELEMETRY</span>
+      <button id="popup-close" type="button" aria-label="Close telemetry popup">×</button>
+    </div>
+    <div class="popup-row"><span class="popup-key">LABEL:</span> <span id="popup-label"></span></div>
+    <div class="popup-row"><span class="popup-key">WGS 84:</span> <span id="popup-coords"></span></div>
+    <div class="popup-row"><span class="popup-key">ALT SCALE:</span> <span id="popup-alt"></span></div>
+    <div class="popup-row"><span class="popup-key">BINDING:</span> <span id="popup-binding"></span></div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -42,6 +63,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     document.body.appendChild(renderer.domElement);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -88,38 +110,97 @@
     }
 
     const ledMeshes = [];
+    const pickTargets = [];
     const ledListEl = document.getElementById('led-list');
+
+    const popupEl = document.getElementById('node-popup');
+    const popupTitleEl = document.getElementById('popup-title');
+    const popupLabelEl = document.getElementById('popup-label');
+    const popupCoordsEl = document.getElementById('popup-coords');
+    const popupAltEl = document.getElementById('popup-alt');
+    const popupBindingEl = document.getElementById('popup-binding');
+    const popupCloseEl = document.getElementById('popup-close');
+
+    let selectedNodeId = null;
+
+    function openNodePopup(node) {
+      selectedNodeId = node.id;
+      popupTitleEl.textContent = node.id || 'NODE TELEMETRY';
+      popupLabelEl.textContent = node.label || 'UNLABELED';
+      popupCoordsEl.textContent = Number(node.lat).toFixed(4) + '°, ' + Number(node.lon).toFixed(4) + '°';
+      popupAltEl.textContent = (node.alt_scale || 1.08) + 'x GLOBE_R';
+      popupBindingEl.textContent = node.binding || 'NONE';
+      popupEl.classList.add('open');
+    }
+
+    function closeNodePopup() {
+      selectedNodeId = null;
+      popupEl.classList.remove('open');
+    }
+
+    popupCloseEl.addEventListener('click', closeNodePopup);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNodePopup();
+    });
 
     function addLedNode(node) {
       const colorNum = parseInt(node.hex_color, 16) || 0x00ffcc;
       const pos = latLonToVec3(node.lat, node.lon, GLOBE_R * (node.alt_scale || 1.08));
 
       const ledCore = new THREE.Mesh(
-        new THREE.SphereGeometry(0.038, 12, 12),
+        new THREE.SphereGeometry(0.042, 12, 12),
         new THREE.MeshBasicMaterial({ color: colorNum })
       );
       const ledHalo = new THREE.Mesh(
-        new THREE.SphereGeometry(0.088, 12, 12),
+        new THREE.SphereGeometry(0.098, 12, 12),
         new THREE.MeshBasicMaterial({ color: colorNum, wireframe: true, transparent: true, opacity: 0.65 })
       );
       ledCore.position.copy(pos);
       ledHalo.position.copy(pos);
+      ledCore.userData = node;
+      ledHalo.userData = node;
 
       const surfacePos = latLonToVec3(node.lat, node.lon, GLOBE_R);
       const lineGeo = new THREE.BufferGeometry().setFromPoints([surfacePos, pos]);
       const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: colorNum, transparent: true, opacity: 0.6 }));
 
       globeGroup.add(ledCore, ledHalo, line);
-      ledMeshes.push({ core: ledCore, halo: ledHalo, phase: Math.random() * Math.PI * 2 });
+      ledMeshes.push({ id: node.id, core: ledCore, halo: ledHalo, phase: Math.random() * Math.PI * 2 });
+      pickTargets.push(ledCore, ledHalo);
 
       const row = document.createElement('div');
       row.className = 'led-item';
       const cssColor = '#' + colorNum.toString(16).padStart(6, '0');
       row.innerHTML = '<span class="dot" style="background:' + cssColor + '"></span>' +
         '<strong>' + node.id + '</strong>: ' + node.label +
-        ' (' + node.lat.toFixed(2) + '°, ' + node.lon.toFixed(2) + '°)';
+        ' (' + Number(node.lat).toFixed(2) + '°, ' + Number(node.lon).toFixed(2) + '°)';
+      row.addEventListener('click', () => openNodePopup(node));
       ledListEl.appendChild(row);
     }
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downX = 0, downY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (dist > 8) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickTargets, false);
+      if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.id) {
+        openNodePopup(hits[0].object.userData);
+      }
+    });
 
     fetch('radar_nodes.json?ts=' + Date.now())
       .then(r => r.json())
@@ -146,9 +227,10 @@
       document.getElementById('azimuth').textContent = deg + '°';
 
       ledMeshes.forEach(item => {
-        const pulse = 1.0 + 0.45 * Math.sin(t * 1.8 + item.phase);
+        const isSelected = item.id === selectedNodeId;
+        const pulse = (isSelected ? 1.45 : 1.0) + 0.45 * Math.sin(t * 1.8 + item.phase);
         item.halo.scale.setScalar(pulse);
-        item.core.scale.setScalar(0.85 + 0.25 * Math.sin(t * 2.5 + item.phase));
+        item.core.scale.setScalar((isSelected ? 1.35 : 0.85) + 0.25 * Math.sin(t * 2.5 + item.phase));
       });
 
       controls.update();
