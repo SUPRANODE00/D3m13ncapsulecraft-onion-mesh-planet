@@ -1,0 +1,22 @@
+{
+  "node_id": "EDGE-BCBW-84275778",
+  "handle": "SUPRANODE00",
+  "signature": "/L𖤐R/",
+  "origin_wgs84": { "lat": 29.7604, "lon": -95.3698, "alt_ft": 0 },
+  "antipode_wgs84": { "lat": -29.7604, "lon": 84.6302, "alt_ft": 0 },
+  "peripherals": {
+    "hermetic_left_watch": "DC:71:DD:2C:F2:3D",
+    "physical_right_ring": "07:32:00:0A:41:79",
+    "cranial_audio_omni": "E8:8F:16:6C:78:75",
+    "backplane_wifi": "bc:94:24:a2:41:ad"
+  },
+  "acoustic_carrier": {
+    "title": "Decline in the Climb of the Absolute One",
+    "key": "D_LOCRIAN",
+    "bpm": 58,
+    "sub_hz": 36.71,
+    "drone_hz": 73.42,
+    "tritone_hz": 103.83,
+    "wav_uri": "assets/decline_in_the_climb.wav"
+  }
+}
