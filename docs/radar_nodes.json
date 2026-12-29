@@ -57,5 +57,14 @@
       "hex_color": "0x00ff88",
       "binding": "ALT:82000FT"
     }
+    ,{
+      "id": "RELAY-TYO-02",
+      "label": "PACIFIC MESH ANCHOR",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "alt_scale": 1.14,
+      "hex_color": "0x00f0ff",
+      "binding": "IPFS:12D3KooW"
+    }
   ]
 }
